@@ -7,8 +7,8 @@ namespace FishNet.Alven.SessionManagement
     {
         public static void WriteSessionPlayer(this Writer writer, SessionPlayer player)
         {
-            writer.WriteInt32(player.NetworkConnection.ClientId);
-            writer.WriteInt32(player.ClientPlayerId);
+            writer.WriteInt32(player?.NetworkConnection?.ClientId ?? -1);
+            writer.WriteInt32(player?.ClientPlayerId ?? SessionPlayer.UNSET_CLIENTID);
         }
 
         public static SessionPlayer ReadSessionPlayer(this Reader reader)
@@ -16,7 +16,7 @@ namespace FishNet.Alven.SessionManagement
             int connectionId = reader.ReadInt32();
             int clientPlayerId = reader.ReadInt32();
 
-            if (clientPlayerId == SessionPlayer.UNSET_CLIENTID)
+            if (connectionId == -1 || clientPlayerId == SessionPlayer.UNSET_CLIENTID)
             {
                 return SessionPlayer.Empty;
             }
