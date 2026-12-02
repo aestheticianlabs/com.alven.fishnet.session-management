@@ -16,7 +16,7 @@ namespace FishNet.Alven.SessionManagement
             int connectionId = reader.ReadInt32();
             int clientPlayerId = reader.ReadInt32();
 
-            if (connectionId == -1 || clientPlayerId == SessionPlayer.UNSET_CLIENTID)
+            if (clientPlayerId == SessionPlayer.UNSET_CLIENTID)
             {
                 return SessionPlayer.Empty;
             }
